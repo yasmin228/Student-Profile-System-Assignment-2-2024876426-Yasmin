@@ -1,0 +1,183 @@
+<!-- 
+NAME: YASMIN SYAMINI BINTI YAHYA
+MATRIC NO: 2024876426
+ASSIGNMENT: INDIVIDUAL ASSIGNMENT 2
+COURSE: CSC584 - ENTERPRISE PROGRAMMING
+-->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Profile System</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+
+        /*Page background */
+        /*body{
+            background-color:#f4f6f9;
+            font-family:Arial, sans-serif;
+        }*/
+        
+        body{
+            background-image:url("images/background.jpg");
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+            background-attachment:fixed;
+
+            font-family:Arial, sans-serif;
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.45);
+            z-index:-1;
+        }
+        
+        /* Form container */
+        .profile-form{
+            width:100%;
+            max-width:800px;
+            background:rgba(255,255,255,0.96);
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0 8px 25px rgba(0,0,0,.3);
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .search-btn{
+            font-size:28px;
+            color:#0d6efd;
+            text-decoration:none;
+        }
+
+        .search-btn:hover{
+            color:#084298;
+        }
+
+        /* Title */
+        h2{
+            color:#0d6efd;
+            text-align:center;
+            flex:1;
+        }
+        
+        .btn{
+            width:100%;
+            margin-top:10px;
+        }
+
+        textarea::placeholder {
+            color: #777;
+            opacity: 0.3;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+    <div class="profile-form shadow">
+        <div class="top-bar">
+            <h2>
+                <i class="bi bi-person-circle"></i>
+                Student Profile System
+            </h2>
+
+            <a href="search.html" class="search-btn" title="Search Profile">
+                <i class="bi bi-search"></i>
+            </a>
+        </div>
+
+        <!-- Send data to Servlet using POST -->
+        <form action="ProfileServlet" method="post">
+
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Student ID</label>
+                <input type="text" name="studentId" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Program</label>
+                <select name="program" class="form-select" required>
+                    <option value="">-- Select Program --</option>
+
+                    <option value="CS230 Bachelor of Computer Science (Hons.)">
+                        CS230 Bachelor of Computer Science (Hons.)
+                    </option>
+
+                    <option value="CS240 Bachelor of Information Technology (Hons.)">
+                        CS240 Bachelor of Information Technology (Hons.)
+                    </option>
+
+                    <option value="AC240 Bachelor of Accountancy (Hons.)">
+                        AC240 Bachelor of Accountancy (Hons.)
+                    </option>
+
+                    <option value="AD261 Bachelor in Graphic Design (Hons.)">
+                        AD261 Bachelor in Graphic Design (Hons.)
+                    </option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Hobbies</label>
+                <input type="text" name="hobbies" class="form-control">
+            </div>
+
+            <div class="mb-3">
+                <label>Self Introduction</label>
+                <textarea name="intro"class="form-control" rows="4" placeholder="Example: My name is Joe. I work and stay in Kuala Lumpur."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-check-circle"></i>
+                Save Profile
+            </button>
+            <a href="ViewProfilesServlet" class="btn btn-success">
+                <i class="bi bi-card-list"></i>
+                View All Profiles
+            </a>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
